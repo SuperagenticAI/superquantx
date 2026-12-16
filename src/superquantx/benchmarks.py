@@ -333,6 +333,21 @@ def _is_kernel_classifier(clf: Any) -> bool:
     )
 
 
+def _resolved_feature_map(clf, X, y):
+    """Feature map that the classifier itself would use in fit.
+
+    QuantumSVM resolves feature_map="auto"/None and aliases such as "zz"
+    in fit. The tuned comparison path builds kernels directly from the
+    backend, so it must apply the same resolution instead of passing the
+    raw argument (previously "auto" raised "Unknown feature map 'auto'").
+    Classifiers without a resolver keep their feature_map unchanged.
+    """
+    resolve = getattr(clf, "_resolve_feature_map_name", None)
+    if callable(resolve):
+        return resolve(X, y)
+    return clf.feature_map
+
+
 def _quantum_kernel_fold(clf, X_tr, y_tr, X_te, bandwidths, C_grid, inner_cv, seed):
     """Tune bandwidth and C on the training fold with a precomputed quantum kernel."""
     scaler = StandardScaler().fit(X_tr)
@@ -340,7 +355,7 @@ def _quantum_kernel_fold(clf, X_tr, y_tr, X_te, bandwidths, C_grid, inner_cv, se
     n_tr = len(Xa)
     spec = clf.backend.create_feature_map(
         n_features=X_tr.shape[1],
-        feature_map=clf.feature_map,
+        feature_map=_resolved_feature_map(clf, Xa, y_tr),
         reps=getattr(clf, "feature_map_reps", 2),
     )
     inner = StratifiedKFold(inner_cv, shuffle=True, random_state=seed)
@@ -383,9 +398,7 @@ def _comparison_kernel_diagnostics(classifier, X, y, bandwidth):
             K = np.array([[custom(Z[i], Z[j]) for j in range(len(Z))] for i in range(len(Z))])
             fm = "custom"
         else:
-            fm = classifier.feature_map
-            if fm is None or (isinstance(fm, str) and fm == "auto"):
-                fm = classifier._resolve_feature_map_name(Xs, y)
+            fm = _resolved_feature_map(classifier, Xs, y)
             spec = backend.create_feature_map(
                 n_features=Xs.shape[1],
                 feature_map=fm,

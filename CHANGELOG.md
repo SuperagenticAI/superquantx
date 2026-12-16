@@ -25,6 +25,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The `cirq` extra now requires `cirq>=1.7,<2`. On Python 3.11, installers
   resolve it to Cirq 1.7.0.
 
+### Fixed
+- `compare_to_classical` no longer raises `ValueError: Unknown feature map
+  'auto'` for `QuantumSVM(feature_map="auto")` (or `None`) with the default
+  bandwidth tuning. The tuned path now resolves `auto`, `None` and aliases
+  such as `zz` the same way `QuantumSVM.fit` does, and `kernel_diagnostics`
+  is populated for these models, including aliases.
+
 ### Planned
 - Azure Quantum, Rigetti Forest (pyQuil), NVIDIA cuQuantum and TensorFlow
   Quantum backends. These are not implemented yet.
