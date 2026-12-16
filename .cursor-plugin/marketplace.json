@@ -1,0 +1,15 @@
+{
+  "name": "superagentic",
+  "owner": {
+    "name": "Superagentic AI",
+    "url": "https://super-agentic.ai"
+  },
+  "plugins": [
+    {
+      "name": "superquantx",
+      "source": "./",
+      "description": "Agent skill for running SuperQuantX quantum workflows (circuits, backend checks, quantum kernel SVM, QAOA MaxCut) across quantum SDKs through the SuperQuantX MCP server.",
+      "version": "0.3.0"
+    }
+  ]
+}

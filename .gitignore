@@ -487,3 +487,8 @@ experiment_logs/
 quantum_results/
 circuit_cache/
 backend_cache/
+# Agent plugin manifests for Claude Code, Cursor and Codex (packaged skills)
+!.claude-plugin/*.json
+!.cursor-plugin/*.json
+!.codex-plugin/*.json
+!.agents/plugins/*.json
