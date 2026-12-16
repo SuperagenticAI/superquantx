@@ -82,7 +82,7 @@ qiskit = [
     "qiskit-ibm-runtime>=0.50",
 ]
 cirq = [
-    "cirq>=1.7.0",
+    "cirq>=1.7,<2",
 ]
 braket = [
     "amazon-braket-sdk>=1.127.0",
