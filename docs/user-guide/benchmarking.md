@@ -64,6 +64,42 @@ So a "no significant difference" verdict is the expected outcome on
 small classical datasets. A claim of quantum benefit needs data where the
 quantum model wins this test, at a hardware cost you can afford.
 
+## Kernel diagnostics
+
+When the quantum model exposes a kernel matrix, such as `QuantumSVM`,
+`compare_to_classical` also reports two training-kernel diagnostics from
+[Saad, Toufah and Hafidi (2026), "Feature-map architecture, kernel
+concentration and benchmarking practice for quantum kernels on breast cancer
+data", arXiv:2611.32942](https://arxiv.org/abs/2611.32942). That study found
+that the ratio of the mean kernel entry to the `2**-n` Haar floor, and the
+kernel-target alignment computed on training data, track how well a quantum
+kernel performs.
+
+- **Concentration.** `off_diagonal_mean` and `off_diagonal_std` are the mean
+  and population standard deviation of the off-diagonal entries of the
+  training kernel. `concentration_ratio` divides the mean by
+  `expected_random_baseline = 2**(-n_qubits)`. `is_concentrated` is true when
+  the ratio is at most 2 (a reporting heuristic): the encoded samples look
+  nearly orthogonal and the kernel carries little structure.
+- **Kernel-target alignment (KTA).**
+  `<K, T>_F / (||K||_F ||T||_F)`. For binary labels mapped to {-1, +1},
+  `T = y y^T`. For more than two classes, `T = Y Y^T` where `Y` is the
+  one-hot label matrix with columns centred over classes
+  (`Y_ic = 1 - 1/C` for the true class, `-1/C` otherwise). With two classes
+  the centred one-hot target is half the {-1, +1} target, so both give the
+  same alignment. Higher alignment means the kernel groups samples of the
+  same class together.
+
+The kernel is computed on all samples, scaled as in the comparison, at the
+bandwidth most often selected across folds. The diagnostics are attached to
+`ComparisonResult.kernel_diagnostics` (a `KernelDiagnostics` object, or
+`None` for models without a quantum kernel) and printed as one line under the
+table. Pass `diagnostics=False` to skip them. You can also call
+`superquantx.benchmarks.kernel_diagnostics(K, y, n_qubits)` on your own
+kernel matrix.
+
+These are descriptive signals, not evidence of quantum advantage.
+
 ## API
 
 `compare_to_classical(X, y, classifier, *, cv=5, seed=0, inner_cv=3,
@@ -75,6 +111,7 @@ include_untuned=True)` returns a `ComparisonResult` with:
   `hardware_circuits`);
 - `quantum`, `best_classical`: shortcuts to those rows;
 - `p_value_vs_best_classical`, `delta_vs_best_classical`, `verdict`;
+- `kernel_diagnostics`: `KernelDiagnostics` for quantum kernel models, else `None`;
 - `table()` and `to_dict()` for reporting.
 
 From the command line:

@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Kernel diagnostics in `compare_to_classical`: kernel concentration
+  (off-diagonal mean and std, ratio to the `2**(-n_qubits)` Haar floor) and
+  kernel-target alignment for binary and multiclass labels, following
+  arXiv:2611.32942. Exposed as `superquantx.benchmarks.kernel_diagnostics`
+  and `ComparisonResult.kernel_diagnostics`, and printed under the table.
+- Agent skill packaging for Claude Code, Cursor and Codex: plugin and
+  marketplace manifests (`.claude-plugin/`, `.cursor-plugin/`,
+  `.codex-plugin/`, `.agents/plugins/`) pointing at the canonical
+  `skills/superquantx/SKILL.md`, with install instructions in `docs/mcp.md`.
+- Backend version compatibility table in `docs/BACKENDS.md` with the
+  versions tested in December 2026, including notes on Cirq 1.8 (Python
+  3.12+) and the PennyLane 2.0 beta (`pennylane2`).
+
+### Changed
+- The `cirq` extra now requires `cirq>=1.7,<2`. On Python 3.11, installers
+  resolve it to Cirq 1.7.0.
+
+### Fixed
+- `compare_to_classical` no longer raises `ValueError: Unknown feature map
+  'auto'` for `QuantumSVM(feature_map="auto")` (or `None`) with the default
+  bandwidth tuning. The tuned path now resolves `auto`, `None` and aliases
+  such as `zz` the same way `QuantumSVM.fit` does, and `kernel_diagnostics`
+  is populated for these models, including aliases.
+
 ### Planned
 - Azure Quantum, Rigetti Forest (pyQuil), NVIDIA cuQuantum and TensorFlow
   Quantum backends. These are not implemented yet.

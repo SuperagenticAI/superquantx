@@ -1,0 +1,22 @@
+{
+  "name": "superquantx",
+  "version": "0.3.0",
+  "description": "Agent skill for running SuperQuantX quantum workflows (circuits, backend checks, quantum kernel SVM, QAOA MaxCut) across quantum SDKs through the SuperQuantX MCP server.",
+  "author": {
+    "name": "Superagentic AI",
+    "url": "https://super-agentic.ai"
+  },
+  "license": "Apache-2.0",
+  "homepage": "https://superquantx.dev",
+  "repository": "https://github.com/SuperagenticAI/superquantx",
+  "keywords": [
+    "superquantx",
+    "quantum-computing",
+    "quantum-machine-learning",
+    "mcp",
+    "agents",
+    "qiskit",
+    "pennylane"
+  ],
+  "skills": "./skills/"
+}

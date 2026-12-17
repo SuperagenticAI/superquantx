@@ -14,6 +14,39 @@ detail:
 | TKET | [tket](backends/tket.md) | Aer via pytket-qiskit | Quantinuum hardware needs credentials |
 | Ocean | [ocean](backends/ocean.md) | simulated annealing | QUBO / Ising, not gate circuits |
 
+## Backend Version Compatibility
+
+Versions below were installed from PyPI and tested on 16 December 2026 with
+the full unit and integration suite (Bell state, qubit order, expectation
+values and fidelity kernels) on Python 3.11 and Python 3.12.
+
+| Extra | Package | Tested version (Dec 2026) | Declared requirement |
+|---|---|---|---|
+| `pennylane` | `pennylane` | 0.45.1 | `>=0.45.0` |
+| `pennylane` | `pennylane-lightning` | 0.45.0 | `>=0.45.0` |
+| `qiskit` | `qiskit` | 2.6.3 | `>=2.6,<3` |
+| `qiskit` | `qiskit-aer` | 0.18.4 | `>=0.18` |
+| `qiskit` | `qiskit-ibm-runtime` | 0.52.1 | `>=0.50` |
+| `cirq` | `cirq` | 1.7.0 (Python 3.11), 1.8.0 (Python 3.12+) | `>=1.7,<2` |
+| `braket` | `amazon-braket-sdk` | 1.128.2 | `>=1.127.0` |
+| `tket` | `pytket` | 2.18.6 | `>=2.18.0` |
+| `tket` | `pytket-qiskit` | 0.79.0 | `>=0.78.0` |
+| `ocean` | `dwave-ocean-sdk` | 9.6.0 | `>=9.0.0` |
+| `ocean` | `dimod` | 0.12.24 | `>=0.12.22` |
+
+Print the versions in your own environment with `superquantx -v version`.
+
+!!! note "Cirq 1.8 and Python 3.11"
+    Cirq 1.8 dropped Python 3.11 (it requires Python 3.12 or newer). On
+    Python 3.11, pip and uv automatically resolve `cirq>=1.7,<2` to Cirq
+    1.7.0, so `superquantx[cirq]` keeps working on both supported Python
+    versions.
+
+!!! note "PennyLane 2.0 is in beta"
+    PennyLane 2.0 is currently in beta and ships as a separate `pennylane2`
+    package (Python 3.12 or newer) that cannot share an environment with
+    PennyLane Classic. SuperQuantX tracks PennyLane Classic 0.45.x for now.
+
 ## Portable Gate-Model Pattern
 
 ```python

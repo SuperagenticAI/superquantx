@@ -72,6 +72,9 @@ VQE, MaxCut QAOA and portfolio agents also report classical references.
 See the [showcase](docs/showcase.md) and [SDK examples](examples/full-demo/README.md).
 The [MCP server](docs/mcp.md) exposes circuits, backend checks, classification
 and MaxCut to AI assistants.
+An [agent skill](skills/superquantx/SKILL.md) for Claude Code, Cursor and
+Codex is packaged with the repository; see
+[agent skill setup](docs/mcp.md#agent-skill-for-claude-cursor-and-codex).
 
 ## Command line
 

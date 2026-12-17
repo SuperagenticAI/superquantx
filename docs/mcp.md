@@ -224,6 +224,75 @@ async def main():
 asyncio.run(main())
 ```
 
+## Agent skill for Claude, Cursor, and Codex
+
+SuperQuantX includes an [Agent Skill](https://agentskills.io), `skills/superquantx/SKILL.md`.
+It tells an AI coding assistant how to drive the MCP server: start with
+`list_backends`, pick the right tool, read counts and errors correctly, always
+report the classical baseline, and never claim quantum advantage from
+toy-scale simulator results.
+
+The skill is packaged the same way as the official
+[Qiskit AI Skills](https://github.com/Qiskit/skills): one canonical
+`skills/<name>/SKILL.md`, plus plugin manifests so the repository also works
+as a plugin marketplace.
+
+| File | Used by |
+| --- | --- |
+| `skills/superquantx/SKILL.md` | Canonical skill, read by every client |
+| `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` | Claude Code plugin marketplace |
+| `.cursor-plugin/plugin.json`, `.cursor-plugin/marketplace.json` | Cursor plugins |
+| `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json` | Codex plugins |
+
+The MCP server and the skill are separate: configure the server with the
+client snippets above, then install the skill so the assistant knows how to
+use the tools.
+
+### Skills CLI (any supported agent)
+
+```bash
+npx skills add SuperagenticAI/superquantx
+```
+
+The CLI asks which agents to install for (Claude Code, Cursor, Codex and
+others) and whether to install globally or for the current project.
+
+### Claude Code plugin
+
+```text
+/plugin marketplace add SuperagenticAI/superquantx
+/plugin install superquantx@superagentic
+```
+
+### Codex plugin
+
+```bash
+codex plugin marketplace add SuperagenticAI/superquantx
+codex plugin add superquantx@superagentic
+```
+
+### Cursor
+
+Use the Skills CLI with `--agent cursor`, or copy the skill directory by hand
+(see below).
+
+### Copy by hand
+
+Clone the repository and copy `skills/superquantx` into the agent's skill
+directory:
+
+| Agent | Project directory | Personal directory |
+| --- | --- | --- |
+| Claude Code | `.claude/skills/superquantx/` | `~/.claude/skills/superquantx/` |
+| Cursor | `.cursor/skills/superquantx/` | `~/.cursor/skills/superquantx/` |
+| Codex | `.agents/skills/superquantx/` | `~/.agents/skills/superquantx/` |
+
+```bash
+git clone https://github.com/SuperagenticAI/superquantx.git
+mkdir -p .claude/skills
+cp -r superquantx/skills/superquantx .claude/skills/
+```
+
 ## How it relates to the IBM Qiskit MCP servers
 
 IBM maintains [Qiskit MCP servers](https://github.com/Qiskit/mcp-servers) for the Qiskit stack

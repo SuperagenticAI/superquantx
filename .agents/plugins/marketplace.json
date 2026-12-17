@@ -1,0 +1,20 @@
+{
+  "name": "superagentic",
+  "interface": {
+    "displayName": "Superagentic AI Skills"
+  },
+  "plugins": [
+    {
+      "name": "superquantx",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/SuperagenticAI/superquantx.git"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
